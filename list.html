@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %} List all todos {% endblock %}
+
+{% block content %}
+    <form action="." method = "POST">
+        {% csrf_token %}
+        {{ form.title }}
+        <input type="submit" value="add" class="btn btn-sm btn-primary">
+    </form>
+    <hr>
+    {% if todos %}
+        <ul class="list-group">
+            {% for todo in todos %}
+                <li class="list-group-item">
+                    <a style="text-decoration: none;" href="{% url 'complete_item' todo.id%}"> {{ todo.title }}</a>
+                    <br>
+                    <small>{{ todo.date_created }}</small>
+                    {% if todo.completed %}
+                        <span class="text-primary float-end ">Completed</span>
+                    {% else %}
+                        <span class="text-danger float-end ">Pending</span>
+                    {% endif %}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="border p-3 text-center" style="font-size: 30px; color: rgb(139, 139, 138);">List is Empty</p>
+    {% endif %}
+    <hr>
+    <a href="{% url 'delete_all' %}" class="btn btn-danger">Delete All</a>
+    <a href="{% url 'delete_completed' %}" class="btn btn-warning">Delete Completed</a>
+{% endblock %}
